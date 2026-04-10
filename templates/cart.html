@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MIT Canteen | Cart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --maroon: #7B1818; --gold: #C9973A; --cream: #FDF8F2; --text: #1a1a1a; --muted: #888; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--cream); min-height: 100vh; }
+
+        nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 50px; background: var(--maroon); }
+        .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #fff; text-decoration: none; }
+        .nav-logo span { color: var(--gold); }
+        .nav-link { color: rgba(255,255,255,0.75); font-size: 0.85rem; text-decoration: none; }
+        .nav-link:hover { color: var(--gold); }
+
+        .container { max-width: 750px; margin: 50px auto; padding: 0 20px 80px; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--text); margin-bottom: 30px; }
+        h1 em { color: var(--maroon); font-style: italic; }
+
+        .cart-table { width: 100%; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+        .cart-table th { background: var(--maroon); color: white; padding: 14px 20px; text-align: left; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px; }
+        .cart-table td { padding: 16px 20px; border-bottom: 1px solid #f0ece6; font-size: 0.92rem; color: var(--text); }
+        .cart-table tr:last-child td { border-bottom: none; }
+
+        .remove-btn { background: #fff0f0; color: #c0392b; border: 1px solid #fdd; padding: 5px 12px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; text-decoration: none; }
+        .remove-btn:hover { background: #fdd; }
+
+        .total-box { background: white; border-radius: 16px; padding: 24px 28px; margin-top: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); display: flex; justify-content: space-between; align-items: center; }
+        .total-label { font-size: 1rem; color: var(--muted); }
+        .total-val { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--maroon); }
+
+        .btn-row { display: flex; gap: 14px; margin-top: 24px; }
+        .btn-primary { flex: 1; background: var(--maroon); color: white; padding: 14px; border-radius: 12px; font-size: 0.95rem; font-weight: 500; text-decoration: none; text-align: center; transition: background 0.2s; }
+        .btn-primary:hover { background: #4f0d0d; }
+        .btn-secondary { flex: 1; background: #f0ece6; color: var(--maroon); padding: 14px; border-radius: 12px; font-size: 0.95rem; font-weight: 500; text-decoration: none; text-align: center; }
+        .btn-secondary:hover { background: #e5dfd7; }
+
+        .empty { text-align: center; padding: 80px 20px; color: var(--muted); }
+        .empty .emoji { font-size: 4rem; margin-bottom: 16px; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="/" class="nav-logo">MIT <span>Canteen</span></a>
+    <a href="/menu" class="nav-link">Back to Menu</a>
+</nav>
+
+<div class="container">
+    <h1>Your <em>Cart</em></h1>
+
+    {% if items %}
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.item_name }}</td>
+                <td>Rs. {{ item.price }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>Rs. {{ item.subtotal }}</td>
+                <td><a href="/remove_from_cart/{{ item.item_id }}" class="remove-btn">Remove</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total-box">
+        <span class="total-label">Total Amount</span>
+        <span class="total-val">Rs. {{ total }}</span>
+    </div>
+
+    <div class="btn-row">
+        <a href="/menu" class="btn-secondary">Add More Items</a>
+        <a href="/payment" class="btn-primary">Proceed to Payment</a>
+    </div>
+
+    {% else %}
+    <div class="empty">
+        <div class="emoji">🛒</div>
+        <h3>Your cart is empty</h3>
+        <p style="margin-top:10px; margin-bottom:24px;">Go back to the menu and add some items!</p>
+        <a href="/menu" class="btn-primary" style="padding: 13px 32px; border-radius: 12px;">Browse Menu</a>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

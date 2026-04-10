@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MIT Canteen | Payment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --maroon: #7B1818; --gold: #C9973A; --cream: #FDF8F2; --text: #1a1a1a; --muted: #888; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--cream); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+        .card { background: white; border-radius: 24px; padding: 50px 44px; max-width: 460px; width: 100%; box-shadow: 0 16px 50px rgba(0,0,0,0.08); border-top: 5px solid var(--maroon); }
+        h1 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--text); margin-bottom: 6px; }
+        h1 em { color: var(--maroon); font-style: italic; }
+        .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 30px; }
+
+        .amount-box { background: #f9f6f2; border-radius: 14px; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+        .amount-label { color: var(--muted); font-size: 0.9rem; }
+        .amount-val { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--maroon); }
+
+        .section-title { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: #aaa; margin-bottom: 14px; }
+
+        .payment-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+        .payment-option { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1.5px solid #e0e0e0; border-radius: 12px; cursor: pointer; transition: all 0.2s; }
+        .payment-option:hover { border-color: var(--maroon); background: #fff8f8; }
+        .payment-option input[type="radio"] { accent-color: var(--maroon); width: 18px; height: 18px; }
+        .payment-option.selected { border-color: var(--maroon); background: #fff8f8; }
+        .option-icon { font-size: 1.5rem; }
+        .option-label { font-size: 0.95rem; font-weight: 500; color: var(--text); }
+        .option-desc { font-size: 0.78rem; color: var(--muted); }
+
+        .btn { background: var(--maroon); color: white; border: none; width: 100%; padding: 14px; border-radius: 12px; font-size: 1rem; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s; }
+        .btn:hover { background: #4f0d0d; }
+        .back-link { display: block; text-align: center; margin-top: 16px; color: var(--muted); font-size: 0.85rem; text-decoration: none; }
+        .back-link:hover { color: var(--maroon); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Choose <em>Payment</em></h1>
+        <p class="subtitle">Select how you'd like to pay</p>
+
+        <div class="amount-box">
+            <span class="amount-label">Total to Pay</span>
+            <span class="amount-val">Rs. {{ total }}</span>
+        </div>
+
+        <form action="/place_order" method="POST">
+            <div class="section-title">Payment Method</div>
+            <div class="payment-options">
+                <label class="payment-option">
+                    <input type="radio" name="payment_mode" value="Cash" checked>
+                    <span class="option-icon">💵</span>
+                    <div>
+                        <div class="option-label">Cash</div>
+                        <div class="option-desc">Pay at the counter</div>
+                    </div>
+                </label>
+                <label class="payment-option">
+                    <input type="radio" name="payment_mode" value="UPI">
+                    <span class="option-icon">📱</span>
+                    <div>
+                        <div class="option-label">UPI</div>
+                        <div class="option-desc">GPay, PhonePe, Paytm</div>
+                    </div>
+                </label>
+                <label class="payment-option">
+                    <input type="radio" name="payment_mode" value="Card">
+                    <span class="option-icon">💳</span>
+                    <div>
+                        <div class="option-label">Debit / Credit Card</div>
+                        <div class="option-desc">Visa, Mastercard, RuPay</div>
+                    </div>
+                </label>
+                <label class="payment-option">
+                    <input type="radio" name="payment_mode" value="Canteen Card">
+                    <span class="option-icon">🎓</span>
+                    <div>
+                        <div class="option-label">Canteen Card</div>
+                        <div class="option-desc">MIT student prepaid card</div>
+                    </div>
+                </label>
+            </div>
+
+            <button type="submit" class="btn">Confirm & Place Order</button>
+        </form>
+        <a href="/cart" class="back-link">Back to Cart</a>
+    </div>
+</body>
+</html>

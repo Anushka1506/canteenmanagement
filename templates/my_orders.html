@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MIT Canteen | My Orders</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --maroon: #7B1818; --gold: #C9973A; --cream: #FDF8F2; --text: #1a1a1a; --muted: #888; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--cream); min-height: 100vh; }
+
+        nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 50px; background: var(--maroon); }
+        .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #fff; text-decoration: none; }
+        .nav-logo span { color: var(--gold); }
+        .nav-link { color: rgba(255,255,255,0.75); font-size: 0.85rem; text-decoration: none; }
+        .nav-link:hover { color: var(--gold); }
+
+        .container { max-width: 850px; margin: 50px auto; padding: 0 20px 80px; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--text); margin-bottom: 30px; }
+        h1 em { color: var(--maroon); font-style: italic; }
+
+        .flash { padding: 10px 14px; border-radius: 8px; margin-bottom: 20px; font-size: 0.85rem; }
+        .flash.success { background: #f0faf5; color: #2d7a4f; border: 1px solid #c3e6cb; }
+        .flash.error { background: #fff0f0; color: #c0392b; border: 1px solid #fdd; }
+
+        .order-card { background: white; border-radius: 16px; padding: 24px 28px; margin-bottom: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border-left: 5px solid #e0e0e0; }
+        .order-card.Pending { border-left-color: var(--gold); }
+        .order-card.Cancelled { border-left-color: #e74c3c; opacity: 0.75; }
+        .order-card.Delivered { border-left-color: #2d7a4f; }
+        .order-card.Preparing { border-left-color: #2980b9; }
+        .order-card.Ready { border-left-color: #8e44ad; }
+
+        .order-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+        .order-id { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--text); }
+        .order-date { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+        .status-badge { padding: 5px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.5px; }
+        .status-Pending { background: rgba(201,151,58,0.15); color: var(--gold); }
+        .status-Cancelled { background: #fff0f0; color: #e74c3c; }
+        .status-Delivered { background: #f0faf5; color: #2d7a4f; }
+        .status-Preparing { background: #eaf4fb; color: #2980b9; }
+        .status-Ready { background: #f5eefb; color: #8e44ad; }
+
+        .order-details { display: flex; gap: 30px; font-size: 0.88rem; color: var(--muted); }
+        .order-details span strong { color: var(--text); }
+
+        .cancel-btn { background: #fff0f0; color: #e74c3c; border: 1px solid #fdd; padding: 7px 16px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; text-decoration: none; font-family: 'DM Sans', sans-serif; transition: background 0.2s; }
+        .cancel-btn:hover { background: #fdd; }
+
+        .empty { text-align: center; padding: 80px 20px; color: var(--muted); }
+        .empty .emoji { font-size: 4rem; margin-bottom: 16px; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="/" class="nav-logo">MIT <span>Canteen</span></a>
+    <div style="display:flex; gap:20px;">
+        <a href="/menu" class="nav-link">Menu</a>
+        <a href="/logout" class="nav-link">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>My <em>Orders</em></h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if orders %}
+        {% for order in orders %}
+        <div class="order-card {{ order.status }}">
+            <div class="order-top">
+                <div>
+                    <div class="order-id">Order #{{ order.order_id }}</div>
+                    <div class="order-date">{{ order.order_date }}</div>
+                </div>
+                <span class="status-badge status-{{ order.status }}">{{ order.status }}</span>
+            </div>
+            <div class="order-details">
+                <span>Amount: <strong>Rs. {{ order.total_amount }}</strong></span>
+                <span>Payment: <strong>{{ order.payment_mode }}</strong></span>
+            </div>
+            {% if order.status == 'Pending' %}
+            <div style="margin-top: 16px;">
+                <a href="/cancel_order/{{ order.order_id }}" class="cancel-btn"
+                   onclick="return confirm('Are you sure you want to cancel this order?')">
+                   Cancel Order
+                </a>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">
+            <div class="emoji">📋</div>
+            <h3>No orders yet</h3>
+            <p style="margin-top:10px; margin-bottom:24px;">Go order something delicious!</p>
+            <a href="/menu" style="background: var(--maroon); color: white; padding: 13px 32px; border-radius: 12px; text-decoration: none;">Browse Menu</a>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

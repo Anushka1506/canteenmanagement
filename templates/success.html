@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MIT Canteen | Order Confirmed</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --maroon: #7B1818; --gold: #C9973A; --green: #2d7a4f; --cream: #FDF8F2; --text: #1a1a1a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--cream); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+        .card { background: white; border-radius: 28px; padding: 56px 50px 48px; max-width: 480px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.1); border-top: 6px solid var(--green); animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+        .check-circle { width: 90px; height: 90px; background: #f0faf5; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 28px; font-size: 2.8rem; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--green); margin-bottom: 8px; }
+        .subtitle { color: #888; font-size: 0.95rem; margin-bottom: 36px; }
+        .order-box { background: #f9f6f2; border-radius: 16px; padding: 24px; text-align: left; margin-bottom: 32px; }
+        .order-box-title { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: #aaa; margin-bottom: 16px; }
+        .detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #ede9e3; font-size: 0.92rem; }
+        .detail-row:last-child { border-bottom: none; }
+        .detail-label { color: #777; }
+        .detail-val { font-weight: 500; color: var(--text); }
+        .total-row { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 16px; border-top: 2px dashed #e0d9d0; }
+        .total-val { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--maroon); }
+        .btn-row { display: flex; gap: 12px; }
+        .btn-primary { flex: 1; background: var(--maroon); color: white; padding: 14px; border-radius: 12px; font-size: 0.9rem; font-weight: 500; text-decoration: none; text-align: center; transition: background 0.2s; }
+        .btn-primary:hover { background: #4f0d0d; }
+        .btn-secondary { flex: 1; background: #f0ece6; color: var(--maroon); padding: 14px; border-radius: 12px; font-size: 0.9rem; font-weight: 500; text-decoration: none; text-align: center; }
+        .btn-secondary:hover { background: #e5dfd7; }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="check-circle">✅</div>
+        <h1>Order Placed!</h1>
+        <p class="subtitle">Your food is being prepared. See you at the counter!</p>
+
+        <div class="order-box">
+            <div class="order-box-title">Order Summary</div>
+            <div class="detail-row">
+                <span class="detail-label">Order ID</span>
+                <span class="detail-val">#{{ order_id }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Payment</span>
+                <span class="detail-val">{{ payment_mode }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Status</span>
+                <span class="detail-val">Pending</span>
+            </div>
+            <div class="total-row">
+                <span style="font-weight:500;">Total Paid</span>
+                <span class="total-val">Rs. {{ total }}</span>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <a href="/menu" class="btn-primary">Order More</a>
+            <a href="/my_orders" class="btn-secondary">My Orders</a>
+        </div>
+    </div>
+</body>
+</html>

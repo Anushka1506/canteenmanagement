@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIT Canteen | Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --maroon: #7B1818; --maroon-dark: #4f0d0d; --gold: #C9973A; --cream: #FDF8F2; --text: #1a1a1a; --muted: #888; --shadow: 0 4px 24px rgba(0,0,0,0.07); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--cream); min-height: 100vh; }
+
+        nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 50px; background: var(--maroon); position: sticky; top: 0; z-index: 100; }
+        .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #fff; text-decoration: none; }
+        .nav-logo span { color: var(--gold); }
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .nav-user { color: rgba(255,255,255,0.8); font-size: 0.85rem; }
+        .nav-link { color: rgba(255,255,255,0.75); font-size: 0.85rem; text-decoration: none; transition: color 0.2s; }
+        .nav-link:hover { color: var(--gold); }
+        .cart-btn { background: var(--gold); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: background 0.2s; }
+        .cart-btn:hover { background: #b8832e; }
+
+        .flash { padding: 10px 20px; text-align: center; font-size: 0.85rem; background: #f0faf5; color: #2d7a4f; border-bottom: 1px solid #c3e6cb; }
+
+        .page-header { text-align: center; padding: 50px 20px 30px; }
+        .page-header h1 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--text); }
+        .page-header h1 em { color: var(--maroon); font-style: italic; }
+        .page-header p { color: var(--muted); margin-top: 10px; }
+
+        .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 0 20px 40px; }
+        .filter-btn { background: white; border: 1.5px solid #e0e0e0; color: var(--text); padding: 8px 22px; border-radius: 50px; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+        .filter-btn:hover, .filter-btn.active { background: var(--maroon); color: white; border-color: var(--maroon); }
+
+        .menu-container { max-width: 1200px; margin: 0 auto; padding: 0 30px 80px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 28px; }
+
+        .item-card { background: white; border-radius: 20px; padding: 28px 26px 24px; box-shadow: var(--shadow); border: 1.5px solid #f0ece6; transition: transform 0.3s, box-shadow 0.3s; display: flex; flex-direction: column; position: relative; overflow: hidden; animation: cardIn 0.4s ease both; }
+        .item-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--maroon), var(--gold)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+        .item-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+        .item-card:hover::before { transform: scaleX(1); }
+
+        .badge { display: inline-block; background: rgba(123,24,24,0.08); color: var(--maroon); font-size: 0.7rem; font-weight: 500; padding: 4px 12px; border-radius: 50px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; align-self: flex-start; }
+        .item-card h3 { font-size: 1.2rem; font-weight: 500; color: var(--text); margin-bottom: 8px; }
+        .desc { color: var(--muted); font-size: 0.88rem; line-height: 1.55; flex: 1; margin-bottom: 18px; }
+        .price-row { display: flex; align-items: baseline; gap: 4px; margin-bottom: 20px; }
+        .currency { color: var(--maroon); font-size: 0.95rem; font-weight: 500; }
+        .price-val { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--text); }
+
+        .qty-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+        .qty-label { font-size: 0.85rem; color: var(--muted); }
+        .qty-controls { display: flex; align-items: center; border: 1.5px solid #e0e0e0; border-radius: 8px; overflow: hidden; }
+        .qty-btn { background: #f8f4f0; border: none; width: 34px; height: 34px; font-size: 1.1rem; cursor: pointer; color: var(--maroon); font-weight: 600; transition: background 0.2s; }
+        .qty-btn:hover { background: #edddd4; }
+        .qty-input { width: 46px; border: none; text-align: center; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; background: white; outline: none; }
+
+        .buy-btn { background: var(--maroon); color: white; border: none; width: 100%; padding: 13px; border-radius: 12px; font-weight: 500; font-size: 0.95rem; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.25s; }
+        .buy-btn:hover { background: var(--maroon-dark); transform: scale(1.02); }
+
+        .hidden { display: none !important; }
+
+        @keyframes cardIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="/" class="nav-logo">MIT <span>Canteen</span></a>
+    <div class="nav-right">
+        <span class="nav-user">Hi, {{ session['user_name'] }} 👋</span>
+        <a href="/my_orders" class="nav-link">My Orders</a>
+        <a href="/cart" class="cart-btn">Cart ({{ cart_count }})</a>
+        <a href="/logout" class="nav-link">Logout</a>
+    </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="flash">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<div class="page-header">
+    <h1>Today's <em>Menu</em></h1>
+    <p>{{ items|length }} items available · Add to cart and checkout</p>
+</div>
+
+<div class="filters">
+    <button class="filter-btn active" onclick="filterItems('all', this)">All</button>
+    {% set categories = [] %}
+    {% for item in items %}
+        {% if item.category not in categories %}
+            {% set _ = categories.append(item.category) %}
+            <button class="filter-btn" onclick="filterItems('{{ item.category }}', this)">{{ item.category }}</button>
+        {% endif %}
+    {% endfor %}
+</div>
+
+<div class="menu-container">
+    {% if items %}
+    <div class="grid">
+        {% for item in items %}
+        <div class="item-card" data-category="{{ item.category }}">
+            <div class="badge">{{ item.category }}</div>
+            <h3>{{ item.item_name }}</h3>
+            <p class="desc">{{ item.description if item.description else 'A canteen classic, freshly prepared.' }}</p>
+            <div class="price-row">
+                <span class="currency">Rs.</span>
+                <span class="price-val">{{ item.price }}</span>
+            </div>
+            <form action="/add_to_cart" method="POST">
+                <input type="hidden" name="item_id" value="{{ item.item_id }}">
+                <div class="qty-row">
+                    <span class="qty-label">Quantity</span>
+                    <div class="qty-controls">
+                        <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                        <input type="number" name="quantity" class="qty-input" value="1" min="1" max="20">
+                        <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                    </div>
+                </div>
+                <button type="submit" class="buy-btn">Add to Cart</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center; padding: 80px 20px; color: var(--muted);">
+        <div style="font-size:4rem;">🍽️</div>
+        <h3 style="margin-top:16px;">No items available</h3>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    function changeQty(btn, delta) {
+        var input = btn.parentElement.querySelector('.qty-input');
+        var val = parseInt(input.value) + delta;
+        if (val < 1) val = 1;
+        if (val > 20) val = 20;
+        input.value = val;
+    }
+    function filterItems(category, btn) {
+        document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        document.querySelectorAll('.item-card').forEach(function(card) {
+            if (category === 'all' || card.dataset.category === category) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
